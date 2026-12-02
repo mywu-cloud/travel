@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>旅途 TRAVEL SUITE — 日本自由行工具入口｜機票・季節情報・住宿</title>
+<meta name="description" content="給台灣自由行旅客的日本旅行工具入口：機票雷達追蹤票價、日本旅遊情報站看紅葉櫻花前線與周遊券、旅宿即時比價樂天空房。">
+<meta property="og:title" content="旅途 TRAVEL SUITE — 日本自由行工具入口">
+<meta property="og:description" content="機票、季節情報、住宿，一站出發。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F3EB">
+<script>(function(){try{var q=new URLSearchParams(location.search),p=q.get('theme');if(p==='dark'||p==='light'){localStorage.setItem('travel-theme',p);q.delete('theme');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}if(localStorage.getItem('travel-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C23B2C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='900'%3E%E9%80%94%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/suite.css">
+<script src="/assets/suite.js" defer></script>
+<style>
+/* =========================================================
+   旅途 TRAVEL SUITE — 入口頁（三站共用基調：和紙 × 藍染 × 鳥居朱）
+   ========================================================= */
+:root{
+  --washi:#F7F3EB;--washi-deep:#EEE7D8;--paper:#FFFDF9;
+  --ink:#16222B;--ink-soft:#4E5D66;--ink-mute:#8A969C;
+  --aizome:#2B4C6F;--aizome-deep:#16304D;--aizome-light:#E8EEF5;--accent:#2B4C6F;
+  --torii:#C23B2C;--torii-deep:#9A2B1F;--torii-light:#FBECE8;
+  --gold:#B08A45;--gold-ink:#8A6420;--gold-light:#F6EEDC;
+  --line:#E3D9C6;--line-soft:#EEE7DA;--line-strong:#CDBFA5;
+  --shadow:0 1px 2px rgba(22,34,43,.05),0 12px 32px -14px rgba(22,34,43,.22);
+  --shadow-lg:0 2px 6px rgba(22,34,43,.06),0 30px 60px -20px rgba(15,34,56,.35);
+  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Hiragino Mincho ProN","PMingLiU",serif;
+  --num:"Outfit","Noto Sans TC",sans-serif;
+  --maxw:1120px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --washi:#0C1620;--washi-deep:#15212D;--paper:#121E2A;
+  --ink:#ECE6DA;--ink-soft:#B2BCC3;--ink-mute:#7F8B93;
+  --aizome:#335B85;--aizome-light:#1A2C40;--accent:#8EB6DE;
+  --torii-light:#3A1D1A;--gold-ink:#E2C27F;--gold-light:#30291A;
+  --line:#26384A;--line-soft:#1E2E3E;--line-strong:#3A5168;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--washi);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;transition:background-color .25s,color .25s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--torii);color:#fff;display:grid;place-items:center;font:900 20px var(--serif);box-shadow:0 8px 18px -8px rgba(194,59,44,.9)}
+.brand-text{font:900 19px/1.1 var(--serif);letter-spacing:.1em}
+.brand-text small{display:block;font:600 10.5px var(--num);letter-spacing:.32em;color:var(--ink-mute);margin-top:4px}
+.theme-toggle{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px}
+.theme-toggle .i-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .i-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .i-moon{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:1px solid var(--line)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;letter-spacing:.05em;margin:0}
+.hero h1 em{font-style:normal;color:var(--torii)}
+:root[data-theme="dark"] .hero h1 em{color:#F08A78}
+.hero p{margin:12px 0 0;color:var(--ink-soft);max-width:560px;font-size:15.5px}
+.today{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--num);color:var(--ink-mute);font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+.today b{font:700 15px var(--sans);color:var(--ink);letter-spacing:.02em}
+.today .season-pill{margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--torii-light);color:var(--torii);font:700 12.5px var(--sans)}
+:root[data-theme="dark"] .today .season-pill{color:#F4A99B}
+
+/* ---------- Section head ---------- */
+.sec{padding:34px 0 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{font:900 22px var(--serif);letter-spacing:.06em;margin:0;display:flex;align-items:center;gap:12px}
+.sec-head h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--torii)}
+.sec-head span{font-size:13px;color:var(--ink-mute)}
+
+/* ---------- Site cards ---------- */
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.site{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.site:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.site-art{position:relative;height:150px;overflow:hidden;background:linear-gradient(160deg,#0F2238 0%,#16304D 50%,#2B4C6F 100%)}
+.site-art svg{position:absolute;inset:0;width:100%;height:100%}
+.site-step{position:absolute;top:14px;left:14px;font:600 11px var(--num);letter-spacing:.28em;color:rgba(255,255,255,.75);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.site-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.site-title{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.site-title .mk{width:32px;height:32px;border-radius:9px;background:var(--torii);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.site-title .mk svg{width:17px;height:17px}
+.site-title h3{margin:0;font:900 19px var(--serif);letter-spacing:.05em}
+.site-url{font:500 12px var(--num);color:var(--ink-mute);letter-spacing:.02em;margin-bottom:10px}
+.site-desc{margin:0 0 12px;color:var(--ink-soft);font-size:14px;line-height:1.7}
+.site ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.site li{font-size:13.5px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.site li::before{content:"";flex-shrink:0;width:6px;height:6px;margin-top:7px;border-radius:2px;background:var(--gold)}
+.site-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed var(--line);font-weight:700;font-size:14.5px;color:var(--accent)}
+.site-cta i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--aizome);color:#fff;display:grid;place-items:center;transition:transform .2s,background .2s}
+.site:hover .site-cta i{transform:translateX(3px);background:var(--torii)}
+
+/* ---------- Season focus ---------- */
+.focus{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.focus-main{position:relative;overflow:hidden;border-radius:20px;padding:24px 26px;color:#fff;background:radial-gradient(600px 300px at 100% 0%,rgba(224,85,63,.28),transparent 60%),linear-gradient(160deg,#0F2238,#16304D 55%,#2B4C6F)}
+.focus-main .tag{display:inline-block;font:700 12px var(--sans);letter-spacing:.1em;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.focus-main h3{font:900 clamp(22px,3vw,28px)/1.35 var(--serif);letter-spacing:.05em;margin:12px 0 8px}
+.focus-main p{margin:0 0 18px;color:rgba(255,255,255,.82);font-size:14.5px;max-width:520px}
+.focus-main .btns{display:flex;flex-wrap:wrap;gap:8px}
+.focus-main .btns a{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .15s}
+.focus-main .btns a.pri{background:linear-gradient(135deg,#D44A39,#9A2B1F);box-shadow:0 12px 24px -12px rgba(194,59,44,.9)}
+.focus-main .btns a.sec{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
+.focus-main .btns a:hover{transform:translateY(-1px)}
+.focus-main .deco{position:absolute;right:-10px;bottom:-14px;width:190px;opacity:.9;pointer-events:none}
+.focus-side{display:grid;gap:12px}
+.mini{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.mini:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.mini .ic{width:42px;height:42px;border-radius:12px;background:var(--aizome-light);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.mini b{display:block;font-size:15px;font-weight:700}
+.mini small{display:block;font-size:12.5px;color:var(--ink-mute);line-height:1.5}
+.mini .arr{margin-left:auto;color:var(--ink-mute);font-family:var(--num)}
+
+/* ---------- Plan flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.flow a{position:relative;padding:20px 22px 20px 70px;text-decoration:none;border-right:1px dashed var(--line);transition:background .15s}
+.flow a:last-child{border-right:none}
+.flow a:hover{background:var(--aizome-light)}
+.flow .n{position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--torii);color:var(--torii);display:grid;place-items:center;font:700 15px var(--num)}
+:root[data-theme="dark"] .flow .n{color:#F4A99B;border-color:#F4A99B}
+.flow b{display:block;font:700 16px var(--serif);letter-spacing:.04em}
+.flow small{display:block;font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:2px}
+.flow em{font-style:normal;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--accent)}
+
+/* ---------- Region chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-size:14px;color:var(--ink);transition:all .15s}
+.chips a:hover{border-color:var(--accent);color:var(--accent);background:var(--aizome-light)}
+.chips a small{font:500 11px var(--num);letter-spacing:.12em;color:var(--ink-mute)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:48px;border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{font-family:var(--serif);color:var(--ink);letter-spacing:.08em}
+footer a{color:var(--ink-soft);text-decoration:none}
+footer a:hover{color:var(--torii)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .sites{grid-template-columns:1fr 1fr}
+  .sites .site:last-child{grid-column:1/-1}
+  .sites .site:last-child{flex-direction:row}
+  .sites .site:last-child .site-art{width:38%;height:auto;min-height:100%}
+  .focus{grid-template-columns:1fr}
+  .focus-side{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;gap:14px;padding:12px 0 22px}
+  .today{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+  .today .season-pill{margin:0}
+  .sites{grid-template-columns:1fr;gap:14px}
+  .sites .site:last-child{flex-direction:column}
+  .sites .site:last-child .site-art{width:auto;height:130px;min-height:0}
+  .site-art{height:130px}
+  .focus-side{grid-template-columns:1fr}
+  .focus-main{padding:20px}
+  .focus-main .deco{width:130px;opacity:.5}
+  .flow{grid-template-columns:1fr}
+  .flow a{border-right:none;border-bottom:1px dashed var(--line)}
+  .flow a:last-child{border-bottom:none}
+  .sec{padding-top:28px}
+  .sec-head h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="tsuite" aria-label="旅途工具：切換網站"><div class="tsuite-in"><span class="tsuite-label"><b></b>TRAVEL SUITE</span><a href="https://flights-276.pages.dev/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg><span>機票雷達</span></a><a href="https://jptour.pages.dev/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 9 9.5c.8-1.2 1.5-1.5 3-1.5s2.2.3 3 1.5L22 20Z"/><path d="M8.2 11 10 12.5l2-1.5 2 1.5 1.8-1.5"/></svg><span>日本旅遊情報</span></a><a href="https://jpstay.pages.dev/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg><span>旅宿比價</span></a></div></nav>
+
+<div class="wrap">
+<header class="hd">
+  <a class="brand" href="/" aria-label="旅途 首頁"><span class="brand-mark">途</span><span class="brand-text">旅途<small>TRAVEL SUITE</small></span></a>
+  <button class="theme-toggle" type="button" id="themeToggle" aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>日本自由行，<em>一站出發</em></h1>
+    <p>給台灣自由行旅客的三個工具：先看季節去哪、再盯機票價格、最後比價住宿。全部免費、手機電腦都能用。</p>
+  </div>
+  <div class="today" id="today"><span id="todayDate">—</span><b id="todayJp">—</b><span class="season-pill" id="seasonPill">—</span></div>
+</section>
+</div>
+
+<main class="wrap">
+
+<section class="sec" aria-labelledby="h-sites">
+  <div class="sec-head"><h2 id="h-sites">三個工具</h2><span>點卡片直接前往</span></div>
+  <div class="sites">
+
+    <a class="site" href="https://jptour.pages.dev/" data-xsite>
+      <div class="site-art" aria-hidden="true">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><circle cx="282" cy="52" r="30" fill="#E0553F" opacity=".9"/><path d="M0 150 L110 62 Q130 46 150 62 L260 150Z" fill="#0A1828" opacity=".8"/><path d="M110 62 Q130 46 150 62 L142 70 L134 63 L130 72 L124 63 L116 70Z" fill="#F7F3EB" opacity=".9"/><path d="M170 150 L255 92 Q275 78 295 92 L380 150Z" fill="#0A1828" opacity=".55"/><g fill="#F08FAB" opacity=".85"><circle cx="40" cy="36" r="3"/><circle cx="62" cy="58" r="2.4"/><circle cx="24" cy="80" r="2"/></g><g fill="#E0553F" opacity=".8"><path d="M330 112l5 3-2 5 5-1 1 5 3-4 4 3-1-5 5-1-4-3 3-4-5 1-1-5-3 4-4-3 1 5-5 1Z"/></g></svg>
+        <span class="site-step">STEP 1</span>
+      </div>
+      <div class="site-body">
+        <div class="site-title"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 9 9.5c.8-1.2 1.5-1.5 3-1.5s2.2.3 3 1.5L22 20Z"/><path d="M8.2 11 10 12.5l2-1.5 2 1.5 1.8-1.5"/></svg></span><h3>日本旅遊情報站</h3></div>
+        <div class="site-url">jptour.pages.dev</div>
+        <p class="site-desc">決定什麼時候、去哪裡。每天自動更新的季節前線，加上交通與預算工具。</p>
+        <ul><li>紅葉前線：約 1,200 景點每日見頃狀況</li><li>櫻花前線、十大地區指南</li><li>周遊券介紹、機場交通、旅費預算計算</li></ul>
+        <div class="site-cta">看季節情報 <i>→</i></div>
+      </div>
+    </a>
+
+    <a class="site" href="https://flights-276.pages.dev/" data-xsite>
+      <div class="site-art" aria-hidden="true">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><g fill="rgba(255,255,255,.12)"><circle cx="20" cy="20" r="1.2"/><circle cx="60" cy="40" r="1.2"/><circle cx="100" cy="18" r="1.2"/><circle cx="140" cy="44" r="1.2"/><circle cx="300" cy="30" r="1.2"/><circle cx="330" cy="70" r="1.2"/></g><path d="M50 120 Q180 10 310 70" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 8" fill="none"/><circle cx="50" cy="120" r="6" fill="#fff"/><circle cx="50" cy="120" r="12" fill="none" stroke="#fff" stroke-opacity=".35"/><circle cx="310" cy="70" r="6" fill="#E0553F"/><circle cx="310" cy="70" r="12" fill="none" stroke="#E0553F" stroke-opacity=".5"/><text x="38" y="145" fill="#fff" fill-opacity=".7" font-family="Outfit,sans-serif" font-size="12" font-weight="600">TPE</text><text x="296" y="98" fill="#fff" fill-opacity=".7" font-family="Outfit,sans-serif" font-size="12" font-weight="600">KIX</text><g transform="translate(190 34) rotate(18)"><path fill="#fff" d="M14 9v-2l-6-3.5V1a1 1 0 0 0-2 0v2.5L0 7v2l6-1.8V11l-1.5 1v1.2L7 12.5l2.5.7V12L8 11V7.2Z" transform="scale(1.6)"/></g></svg>
+        <span class="site-step">STEP 2</span>
+      </div>
+      <div class="site-body">
+        <div class="site-title"><span class="mk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span><h3>機票雷達</h3></div>
+        <div class="site-url">flights-276.pages.dev</div>
+        <p class="site-desc">設定航線與目標價，每天自動掃描票價日曆，跌破目標價就通知你。</p>
+        <ul><li>日曆熱力圖，一眼看出最便宜日期</li><li>達標即時 Email／Telegram 通知</li><li>依旬別比價、新航線公告</li></ul>
+        <div class="site-cta">追蹤機票（需登入） <i>→</i></div>
+      </div>
+    </a>
+
+    <a class="site" href="https://jpstay.pages.dev/" data-xsite>
+      <div class="site-art" aria-hidden="true">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice"><path d="M0 0h360v150H0z" fill="none"/><g stroke="rgba(255,255,255,.18)" stroke-width="1.5" fill="none"><path d="M0 132c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 60 0 40 10 60 0"/><path d="M0 144c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 60 0 40 10 60 0"/></g><circle cx="90" cy="54" r="26" fill="#E0553F" opacity=".85"/><g transform="translate(200 36)" stroke="#C23B2C" stroke-width="8" stroke-linecap="round"><path d="M-6 6c36 7 72 7 108 0"/><path d="M6 24h84"/><path d="M22 8v92M74 8v92"/></g></svg>
+        <span class="site-step">STEP 3</span>
+      </div>
+      <div class="site-body">
+        <div class="site-title"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/></svg></span><h3>旅宿・住宿比價</h3></div>
+        <div class="site-url">jpstay.pages.dev</div>
+        <p class="site-desc">輸入地區與日期，即時查詢樂天旅行空房，依價格、評價排序，一鍵帶入 Booking.com 交叉比價。</p>
+        <ul><li>樂天官方 API 即時空房與價格</li><li>最近車站、交通說明、Google 地圖</li><li>溫泉、大浴場、含早餐等條件篩選</li></ul>
+        <div class="site-cta">查住宿空房 <i>→</i></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-focus">
+  <div class="sec-head"><h2 id="h-focus">當季焦點</h2><span id="focusNote">依今天日期自動切換</span></div>
+  <div class="focus">
+    <div class="focus-main" id="focusMain">
+      <span class="tag" id="fTag">—</span>
+      <h3 id="fTitle">—</h3>
+      <p id="fDesc">—</p>
+      <div class="btns" id="fBtns"></div>
+      <svg class="deco" id="fDeco" viewBox="0 0 200 160" aria-hidden="true"></svg>
+    </div>
+    <div class="focus-side" id="focusSide"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-flow">
+  <div class="sec-head"><h2 id="h-flow">規劃三步驟</h2><span>照順序走，少走冤枉路</span></div>
+  <div class="flow">
+    <a href="https://jptour.pages.dev/" data-xsite><span class="n">1</span><b>選季節與地區</b><small>先看紅葉、櫻花前線與地區指南，決定出發時間和路線。</small><em>日本旅遊情報站 →</em></a>
+    <a href="https://flights-276.pages.dev/" data-xsite><span class="n">2</span><b>盯機票價格</b><small>把想飛的航線加入追蹤，設定目標價，便宜時自動通知。</small><em>機票雷達 →</em></a>
+    <a href="https://jpstay.pages.dev/" data-xsite><span class="n">3</span><b>比價住宿</b><small>日期定了就查空房，依價格與評價挑選，再到 Booking 交叉比較。</small><em>旅宿 →</em></a>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-region">
+  <div class="sec-head"><h2 id="h-region">地區指南</h2><span>日本旅遊情報站</span></div>
+  <div class="chips">
+    <a href="https://jptour.pages.dev/regions/hokkaido/" data-xsite>北海道 <small>HOKKAIDO</small></a>
+    <a href="https://jptour.pages.dev/regions/tohoku/" data-xsite>東北 <small>TOHOKU</small></a>
+    <a href="https://jptour.pages.dev/regions/kanto/" data-xsite>關東 <small>KANTO</small></a>
+    <a href="https://jptour.pages.dev/regions/koshinetsu/" data-xsite>甲信越 <small>KOSHINETSU</small></a>
+    <a href="https://jptour.pages.dev/regions/hokuriku/" data-xsite>北陸 <small>HOKURIKU</small></a>
+    <a href="https://jptour.pages.dev/regions/tokai/" data-xsite>東海 <small>TOKAI</small></a>
+    <a href="https://jptour.pages.dev/regions/kansai/" data-xsite>關西 <small>KANSAI</small></a>
+    <a href="https://jptour.pages.dev/regions/chugoku/" data-xsite>中國 <small>CHUGOKU</small></a>
+    <a href="https://jptour.pages.dev/regions/shikoku/" data-xsite>四國 <small>SHIKOKU</small></a>
+    <a href="https://jptour.pages.dev/regions/kyushu/" data-xsite>九州 <small>KYUSHU</small></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>旅途 TRAVEL SUITE</b>・日本自由行工具入口</span>
+    <span><a href="https://jptour.pages.dev/" data-xsite>日本旅遊情報站</a> ・ <a href="https://flights-276.pages.dev/" data-xsite>機票雷達</a> ・ <a href="https://jpstay.pages.dev/" data-xsite>旅宿</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
+  function apply(t) {
+    if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0C1620" : "#F7F3EB");
+    syncLinks();
+  }
+  // 卡片、步驟、地區等跨站連結也帶上目前深淺色，讓下一站沿用
+  function syncLinks() {
+    var m = isDark() ? "dark" : "light";
+    document.querySelectorAll("a[data-xsite]").forEach(function (a) {
+      try { var u = new URL(a.href); u.searchParams.set("theme", m); a.href = u.toString(); } catch (e) {}
+    });
+  }
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var n = isDark() ? "light" : "dark"; apply(n);
+    try { localStorage.setItem("travel-theme", n); } catch (e) {}
+  });
+  apply(isDark() ? "dark" : "light");
+
+  /* ---------- 今天 ---------- */
+  var d = new Date(), m = d.getMonth() + 1;
+  var wk = "日一二三四五六"[d.getDay()];
+  document.getElementById("todayDate").textContent = d.getFullYear() + " · " + ("0" + m).slice(-2) + " · " + ("0" + d.getDate()).slice(-2);
+  document.getElementById("todayJp").textContent = m + " 月 " + d.getDate() + " 日（" + wk + "）";
+
+  /* ---------- 當季焦點（依月份） ---------- */
+  var J = "https://jptour.pages.dev";
+  var deco = {
+    sakura: '<g fill="#F7B6C8" opacity=".9"><circle cx="120" cy="70" r="26"/><circle cx="160" cy="100" r="20"/><circle cx="96" cy="112" r="16"/></g><g fill="#fff" opacity=".9"><circle cx="120" cy="70" r="5"/><circle cx="160" cy="100" r="4"/><circle cx="96" cy="112" r="3.5"/></g>',
+    summer: '<circle cx="140" cy="80" r="40" fill="none" stroke="#F2C66D" stroke-width="3" stroke-dasharray="4 7"/><circle cx="140" cy="80" r="22" fill="#E0553F" opacity=".85"/><circle cx="80" cy="50" r="14" fill="none" stroke="#8EB6DE" stroke-width="2.5" stroke-dasharray="3 5"/>',
+    koyo: '<g fill="#E0553F" opacity=".9"><path d="M120 40l10 22 22-6-12 20 20 12-24 4 4 24-20-14-20 14 4-24-24-4 20-12-12-20 22 6Z"/></g><g fill="#F2B04A" opacity=".85" transform="translate(60 70) scale(.5)"><path d="M120 40l10 22 22-6-12 20 20 12-24 4 4 24-20-14-20 14 4-24-24-4 20-12-12-20 22 6Z"/></g>',
+    snow: '<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M130 40v80M95 60l70 40M95 100l70-40"/><path d="M130 52l-8-8M130 52l8-8M130 108l-8 8M130 108l8 8"/></g><g fill="#fff" opacity=".6"><circle cx="70" cy="60" r="3"/><circle cx="180" cy="130" r="3"/><circle cx="60" cy="130" r="2"/></g>'
+  };
+  var plans = {
+    winter: {
+      deco: "snow", tag: "❄ 冬季・12–2 月",
+      title: "雪國與溫泉的季節",
+      desc: "北海道雪祭、東北銀山溫泉、白川鄉合掌村點燈都在冬天。12 月上旬關西、九州還有晚紅葉可追，出發前先看前線。",
+      btns: [["看紅葉前線（晚紅葉）", J + "/seasons/koyo/", 1], ["北海道指南", J + "/regions/hokkaido/"]],
+      side: [["♨", "找溫泉旅館", "旅宿：勾選「溫泉」「大浴場」篩選", "https://jpstay.pages.dev/"], ["🗾", "東北地區指南", "銀山溫泉、藏王樹冰", J + "/regions/tohoku/"], ["✈", "追蹤寒假機票", "提早設定目標價，跌破就通知", "https://flights-276.pages.dev/"]]
+    },
+    spring: {
+      deco: "sakura", tag: "🌸 春季・3–5 月",
+      title: "櫻花前線一路北上",
+      desc: "3 月下旬九州、關西開花，4 月關東、北陸，5 月北海道收尾。賞櫻熱門日住宿搶手，日期一定就盡早查空房。",
+      btns: [["看櫻花前線", J + "/seasons/sakura/", 1], ["關西指南", J + "/regions/kansai/"]],
+      side: [["🏨", "櫻花季住宿比價", "旅宿：依價格、評價排序", "https://jpstay.pages.dev/"], ["🎫", "周遊券介紹", "多點移動先算好交通", J + "/transport/pass-finder/"], ["✈", "追蹤春假機票", "設定目標價自動通知", "https://flights-276.pages.dev/"]]
+    },
+    summer: {
+      deco: "summer", tag: "🎆 夏季・6–8 月",
+      title: "花火大會與避暑高原",
+      desc: "7–8 月是花火大會旺季，信州、北海道則是避暑首選。暑假機票漲得快，建議提早追蹤。",
+      btns: [["甲信越指南", J + "/regions/koshinetsu/", 1], ["北海道指南", J + "/regions/hokkaido/"]],
+      side: [["✈", "追蹤暑假機票", "跌破目標價立刻通知", "https://flights-276.pages.dev/"], ["💰", "旅費預算計算", "住宿、交通、餐費一次估", J + "/tools/budget/"], ["🏨", "高原飯店比價", "旅宿：即時空房", "https://jpstay.pages.dev/"]]
+    },
+    autumn: {
+      deco: "koyo", tag: "🍁 秋季・9–11 月",
+      title: "紅葉前線由北往南",
+      desc: "10 月北海道、東北先紅，11 月關東、北陸、關西陸續見頃。每天更新約 1,200 個景點的狀況，看準見頃再出發。",
+      btns: [["看紅葉前線", J + "/seasons/koyo/", 1], ["北陸指南", J + "/regions/hokuriku/"]],
+      side: [["🏨", "紅葉季住宿比價", "旅宿：京都、日光、箱根空房", "https://jpstay.pages.dev/"], ["🎫", "周遊券介紹", "北陸、關西周遊券", J + "/transport/pass-finder/"], ["✈", "追蹤秋季機票", "設定目標價自動通知", "https://flights-276.pages.dev/"]]
+    }
+  };
+  var season = (m >= 3 && m <= 5) ? "spring" : (m >= 6 && m <= 8) ? "summer" : (m >= 9 && m <= 11) ? "autumn" : "winter";
+  var P = plans[season];
+  document.getElementById("seasonPill").textContent = P.tag;
+  document.getElementById("fTag").textContent = P.tag;
+  document.getElementById("fTitle").textContent = P.title;
+  document.getElementById("fDesc").textContent = P.desc;
+  document.getElementById("fDeco").innerHTML = deco[P.deco];
+  var bh = "";
+  P.btns.forEach(function (b) { bh += '<a class="' + (b[2] ? "pri" : "sec") + '" href="' + b[1] + '" data-xsite>' + b[0] + " →</a>"; });
+  document.getElementById("fBtns").innerHTML = bh;
+  var sh = "";
+  P.side.forEach(function (s) { sh += '<a class="mini" href="' + s[3] + '" data-xsite><span class="ic">' + s[0] + "</span><span><b>" + s[1] + "</b><small>" + s[2] + '</small></span><span class="arr">→</span></a>'; });
+  document.getElementById("focusSide").innerHTML = sh;
+  syncLinks();
+})();
+</script>
+</body>
+</html>
